@@ -1,3 +1,4 @@
+const config = require("./config");
 const server = require("@passwordless-id/webauthn").server;
 const express = require("express");
 const app = express();
@@ -44,7 +45,8 @@ app.put("/auth/register/verify", async (req, res) => {
   console.log("Verifying registration challenge");
   const expected = {
     challenge: challenge,
-    origin: "http://localhost:3000",
+    origin: config.origin,
+    rpID: config.rpID,
   };
 
   try {
@@ -60,7 +62,6 @@ app.put("/auth/register/verify", async (req, res) => {
   }
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Server listening on port ${port}`);
+app.listen(config.port, () => {
+  console.log(`Server listening on port ${config.port}`);
 });
