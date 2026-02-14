@@ -1,9 +1,14 @@
 <html>
   <head>
     <title>Proof - Take Your Time.</title>
-    <script src="/js/client.js" defer></script>
+    <script src="/js/client.js" defer type="module"></script>
+    <script type="module">
+      import client from "https://cdn.jsdelivr.net/npm/@passwordless-id/webauthn@2.0.0";
+    </script>
   </head>
   <body>
     <h1>Proof is up and running!</h1>
+
+    <input type="button" id="client-register-button" value="Register!" />
   </body>
 </html>
